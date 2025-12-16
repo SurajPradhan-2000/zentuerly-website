@@ -1,0 +1,163 @@
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+button:hover {
+  border-color: #64fff7;
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff;
+  }
+  button {
+    background-color: #f9f9f9;
+  }
+}
+/* --------------------------------------------- */
+/* 🌟  ANIMATION UTILITIES FOR ZENTUERLY WEBSITE */
+/* --------------------------------------------- */
+
+/* Scroll fade-in animation */
+@keyframes fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.8s ease-out forwards;
+}
+/* Floating animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+.float-slow {
+  animation: float 5s ease-in-out infinite;
+}
+
+/* 3D Tilt Card Hover */
+.tilt-card {
+  transition: transform 0.3s ease;
+  transform-style: preserve-3d;
+}
+.tilt-card:hover {
+  transform: rotateX(8deg) rotateY(-8deg) scale(1.03);
+}
+
+/* Extra subtle glow for dark theme */
+/* .card-glow:hover {
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.4),
+              0 0 40px rgba(99, 102, 241, 0.3);
+  transition: 0.4s ease-in-out;
+} */
+
+.card-glow {
+  transition: box-shadow 0.4s ease-in-out, transform 0.3s ease-in-out;
+}
+
+.card-glow:hover {
+  box-shadow:
+    0 0 20px rgba(0, 255, 255, 0.35),
+    0 0 40px rgba(0, 255, 255, 0.25),
+    0 0 60px rgba(0, 255, 255, 0.15);
+  transform: translateY(-6px);
+}
+
+
+/* Partners advanced animations & helpers */
+
+/* ensure hover overlay works smoothly */
+.perspective-container {
+  perspective: 1200px;
+  position: relative;
+  overflow: hidden;
+}
+
+.perspective-container > .absolute {
+  transition: opacity 0.35s ease, transform 0.45s ease;
+  transform: translateY(10px) translateZ(40px);
+}
+
+/* subtle clamp for descriptions (requires tailwind line-clamp plugin to be enabled)
+   If you don't have plugin, put overflow-hidden + max-h to limit lines */
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* small floating & pulse keyframes (if you don't already have them) */
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0); }
+}
+.animate-float { animation: float 6s ease-in-out infinite; }
+
+@keyframes pulseSoft {
+  0% { opacity: 0.06; }
+  50% { opacity: 0.12; }
+  100% { opacity: 0.06; }
+}
+.animate-pulse { animation: pulseSoft 4s ease-in-out infinite; }
