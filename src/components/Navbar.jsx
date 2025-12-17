@@ -33,41 +33,59 @@ export default function Navbar() {
           <NavItem to="/about">About</NavItem>
           <NavItem to="/partners">Our Partners</NavItem>
 
-          {/* Blog dropdown */}
-          <div className="relative">
-          <NavLink
-            to="/blog"
-            onMouseEnter={() => setBlogOpen(true)}
-            onMouseLeave={() => setBlogOpen(false)}
-            className="px-2 py-1 rounded text-sm text-gray-300 hover:text-white flex items-center gap-2"
-          >
-          Blog
-            <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none">
-            <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </NavLink>
-            {blogOpen && (
-              <div
-                onMouseEnter={() => setBlogOpen(true)}
-                onMouseLeave={() => setBlogOpen(false)}
-                className="absolute right-0 mt-3 w-48 bg-[#031722] border border-[#08303a] rounded shadow-lg py-2"
-              >
-                <Link to="/announcements" className="block px-4 py-2 text-sm text-gray-300 hover:bg-[#042831]">Announcements</Link>
-                <Link to="/events" className="block px-4 py-2 text-sm text-gray-300 hover:bg-[#042831]">Events</Link>
-                <Link to="/future-vision" className="block px-4 py-2 text-sm text-gray-300 hover:bg-[#042831]">Future Vision & Project</Link>
-                {/* <Link to="/projects" className="block px-4 py-2 text-sm text-gray-300 hover:bg-[#042831]">Projects</Link> */}
-                <Link to="/reviews" className="block px-4 py-2 text-sm text-gray-300 hover:bg-[#042831]">Reviews</Link>
-                <Link to="/clients" className="block px-4 py-2 text-sm text-gray-300 hover:bg-[#042831]">Client Partners</Link>
-              </div>
-            )}
-          </div>
+        {/* Blog dropdown */}
+<div
+  className="relative"
+  onMouseEnter={() => setBlogOpen(true)}
+  onMouseLeave={() => setBlogOpen(false)}
+>
+  <NavLink
+    to="/blog"
+    className="px-2 py-1 rounded text-sm text-gray-300 hover:text-white flex items-center gap-2"
+  >
+    Blog
+    <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none">
+      <path
+        d="M6 9l6 6 6-6"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  </NavLink>
+
+  {blogOpen && (
+    <div className="absolute right-0 top-full pt-3">
+      <div className="w-48 bg-[#031722] border border-[#08303a] rounded shadow-lg py-2">
+        <Link to="/announcements" className="block px-4 py-2 text-sm text-gray-300 hover:bg-[#042831]">
+          Announcements
+        </Link>
+        <Link to="/events" className="block px-4 py-2 text-sm text-gray-300 hover:bg-[#042831]">
+          Events
+        </Link>
+        <Link to="/future-vision" className="block px-4 py-2 text-sm text-gray-300 hover:bg-[#042831]">
+          Future Vision & Project
+        </Link>
+        <Link to="/reviews" className="block px-4 py-2 text-sm text-gray-300 hover:bg-[#042831]">
+          Reviews
+        </Link>
+        <Link to="/clients" className="block px-4 py-2 text-sm text-gray-300 hover:bg-[#042831]">
+          Client Partners
+        </Link>
+      </div>
+    </div>
+  )}
+</div>
+
+
         </nav>
 
-        {/* Right (desktop) */}
+        {/* Right (desktop)
         <div className="hidden lg:flex items-center gap-3">
           <Link to="/login" className="px-4 py-2 rounded-full border border-[#0ea5a4] text-[#9feff1] text-sm">Log in</Link>
           <Link to="/careers" className="px-4 py-2 rounded-full bg-gradient-to-r from-[#00c4d6] to-[#00a8c0] text-black text-sm font-semibold">Try For Free</Link>
-        </div>
+        </div> */}
 
         {/* Mobile toggle */}
         <div className="lg:hidden flex items-center">
